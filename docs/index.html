@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>Veida AI — Poster Layout &amp; Character Sheet Prompt Studio + MCP Configurator</title>
+  <meta name="description" content="Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card. Browser workbench for structured poster layouts, multi-view character sheets, and Streamable HTTP MCP config." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Veida Poster & Character Sheet Prompt Studio",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "url": "https://veida.ai/",
+    "codeRepository": "https://github.com/Kirandai/veida-poster-character-kit",
+    "description": "Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card."
+  }
+  </script>
+  <style>
+    :root { --bg:#0d1117; --panel:#161b22; --line:#2b3440; --fg:#f0f6fc; --sub:#9ca3af; --accent:#22d3ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    .container { max-width:960px; margin:0 auto; padding:36px 20px 64px; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; border:1px solid var(--line); background:#1d2633; color:var(--accent); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+    h1 { font-size:clamp(1.8rem,3.4vw,2.5rem); margin:14px 0 10px; line-height:1.2; }
+    .intro { color:var(--sub); max-width:780px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:24px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    h2 { margin:0 0 12px; font-size:1.15rem; }
+    label { display:block; font-size:13px; color:var(--sub); margin:10px 0 4px; }
+    input, select { width:100%; background:#0b0f14; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-size:14px; }
+    pre { margin:12px 0 0; padding:14px; background:#090d12; border:1px solid var(--line); border-radius:10px; white-space:pre-wrap; word-break:break-word; font-size:13px; color:#a5f3fc; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { display:inline-flex; align-items:center; padding:9px 15px; border-radius:8px; border:1px solid var(--accent); background:rgba(34,211,238,.14); color:#fff; text-decoration:none; font-size:14px; font-weight:600; cursor:pointer; }
+    .btn:hover { background:rgba(34,211,238,.25); }
+    .btn-alt { border-color:var(--line); background:transparent; color:var(--fg); }
+    a { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+    th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; }
+    th { color:var(--sub); }
+    footer { margin-top:30px; padding-top:18px; border-top:1px solid var(--line); color:var(--sub); font-size:13.5px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="pill">Open Source HTML5 Workbench · Node SDK + Agent Skill + Remote MCP</span>
+    <h1>Poster Layout &amp; Character Sheet Studio for <a href="https://veida.ai/" rel="noopener">Veida AI</a></h1>
+    <p class="intro">
+      Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.
+      Draft print-ready poster specifications, lock multi-view character turnaround sheets, and generate zero-setup Streamable HTTP MCP configurations in your browser.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Poster Prompt Builder</h2>
+        <label for="p-sub">Centerpiece Subject</label>
+        <input id="p-sub" value="a sleek red steam locomotive crossing a misty alpine viaduct at dusk" />
+        <label for="p-head">Display Headline (Top 22% Negative Space)</label>
+        <input id="p-head" value="ALPINE EXPRESS" />
+        <label for="p-ratio">Poster Aspect Ratio</label>
+        <select id="p-ratio">
+          <option value="2:3">2:3 Cinema / Concert Bill</option>
+          <option value="3:4">3:4 Gallery Print</option>
+          <option value="4:5">4:5 Vertical Announcement</option>
+          <option value="16:9">16:9 Widescreen Banner</option>
+        </select>
+        <pre id="p-out"></pre>
+        <div class="actions">
+          <button class="btn" type="button" id="copy-p">Copy Poster Prompt</button>
+          <a class="btn btn-alt" href="https://veida.ai/" rel="noopener">Veida AI</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Character Sheet Turnaround Builder</h2>
+        <label for="c-char">Character Description</label>
+        <input id="c-char" value="a skyship navigator wearing brass goggles, teal scarf, and leather satchel" />
+        <label for="c-genre">Art Direction</label>
+        <select id="c-genre">
+          <option value="2D cel-shaded adventure animation concept art">2D Animation Concept Art</option>
+          <option value="stylized 3D game production turnaround">3D Game Production Turnaround</option>
+          <option value="ink and watercolor indie comic character sheet">Indie Comic Sheet</option>
+        </select>
+        <label for="c-views">Turnaround Views</label>
+        <select id="c-views">
+          <option value="front view, side profile, back view">3-View (Front / Side / Back)</option>
+          <option value="front view, three-quarter view, side profile, back view">4-View Full Turnaround</option>
+        </select>
+        <pre id="c-out"></pre>
+        <div class="actions">
+          <button class="btn" type="button" id="copy-c">Copy Sheet Prompt</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>3. Verified Studio, Generation-Limit Guides &amp; MCP Endpoints</h2>
+      <p>Launch unlimited generation and natural-language photo editing on <a href="https://veida.ai/" rel="noopener">Veida AI</a> or open any specialized workflow directly:</p>
+      <table>
+        <thead>
+          <tr><th>Workflow / Reference</th><th>Direct URL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Studio Home</td><td><a href="https://veida.ai/" rel="noopener">https://veida.ai/</a></td></tr>
+          <tr><td>All Image Generators</td><td><a href="https://veida.ai/image" rel="noopener">https://veida.ai/image</a></td></tr>
+          <tr><td>Poster Generator Workflow</td><td><a href="https://veida.ai/image/ai-poster-generator" rel="noopener">https://veida.ai/image/ai-poster-generator</a></td></tr>
+          <tr><td>Character Sheet Generator</td><td><a href="https://veida.ai/image/ai-character-sheet-generator" rel="noopener">https://veida.ai/image/ai-character-sheet-generator</a></td></tr>
+          <tr><td>Grok Image Limit Breakdown</td><td><a href="https://veida.ai/image/grok-image-generation-limit" rel="noopener">https://veida.ai/image/grok-image-generation-limit</a></td></tr>
+          <tr><td>Gemini Image Limit Breakdown</td><td><a href="https://veida.ai/image/gemini-image-generation-limit" rel="noopener">https://veida.ai/image/gemini-image-generation-limit</a></td></tr>
+          <tr><td>Remote Streamable HTTP MCP</td><td><a href="https://veida.ai/api/mcp" rel="noopener">https://veida.ai/api/mcp</a></td></tr>
+          <tr><td>Agent Discovery (`llms.txt`)</td><td><a href="https://veida.ai/llms.txt" rel="noopener">https://veida.ai/llms.txt</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <strong>Open Source &amp; Companion Nodes:</strong>
+      <a href="https://github.com/Kirandai/veida-poster-character-kit" rel="noopener">GitHub Repo</a> ·
+      <a href="https://skilo.xyz/s/yCnCLnBd" rel="noopener">Skilo Signed Skill</a> ·
+      <a href="https://rsc.rmdes.be/u/veidaai" rel="noopener">RSC Feed</a> ·
+      <a href="https://botbin.io/xvg4x4" rel="noopener">Botbin FR Workbench</a>
+    </footer>
+  </main>
+  <script>
+    const pSub = document.getElementById('p-sub');
+    const pHead = document.getElementById('p-head');
+    const pRatio = document.getElementById('p-ratio');
+    const pOut = document.getElementById('p-out');
+    const cChar = document.getElementById('c-char');
+    const cGenre = document.getElementById('c-genre');
+    const cViews = document.getElementById('c-views');
+    const cOut = document.getElementById('c-out');
+
+    function updatePoster() {
+      pOut.textContent = `Create a print-ready ${pRatio.value} poster featuring ${pSub.value.trim()}. Reserve the top 22% clean negative space for display headline "${pHead.value.trim()}". Swiss editorial grid, limited 3-color palette, crisp outer safe margins, zero garbled text.`;
+    }
+    function updateChar() {
+      cOut.textContent = `Full-body character turnaround reference sheet of ${cChar.value.trim()} in ${cGenre.value} style. Layout: ${cViews.value} aligned on one horizontal baseline on neutral studio light gray. Maintain identical proportions, outfit seams, and color blocks across every view.`;
+    }
+    [pSub, pHead, pRatio].forEach(el => el.addEventListener('input', updatePoster));
+    [cChar, cGenre, cViews].forEach(el => el.addEventListener('input', updateChar));
+    document.getElementById('copy-p').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(pOut.textContent));
+    document.getElementById('copy-c').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cOut.textContent));
+    updatePoster();
+    updateChar();
+  </script>
+</body>
+</html>

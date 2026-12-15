@@ -1,0 +1,23 @@
+{
+  "name": "veida-poster-character-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node ESM SDK, CLI, Agent Skill, and interactive HTML5 studio for AI poster layout specs, multi-view character sheets, and Veida AI Streamable HTTP MCP integration.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "veida-kit": "bin/veida-kit.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "veida-ai",
+    "mcp",
+    "ai-poster-generator",
+    "ai-character-sheet-generator",
+    "ai-image-generator",
+    "agent-skill"
+  ],
+  "homepage": "https://veida.ai/",
+  "license": "MIT"
+}
